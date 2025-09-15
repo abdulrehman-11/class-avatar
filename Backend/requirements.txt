@@ -1,0 +1,7 @@
+asyncio
+opencv-python
+requests
+python-dotenv
+ultralytics
+supervision
+websockets

@@ -1,0 +1,52 @@
+##for run existing images
+# version: '3.9'
+
+# services:
+#   backend: #act as a hostname 
+#     image: test-backend
+#     command: ["python", "index.py"]
+    
+#     ports:
+#       - "3001:3001"  # websocket
+
+#   frontend:  #act as a hostname 
+#     image: class-avatar-frontend
+#     ports:
+#       - "3000:3000"
+#     command: ["npm", "run", "dev"]
+#     depends_on:
+#       - backend
+
+
+
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    working_dir: /app/Backend
+    image: class-avatar-backend
+    command: ["python", "index.py"]
+    container_name: backend
+    devices:
+      - "/dev/video0:/dev/video0"  # Add camera device
+    ports:
+      - "3001:3001"  # websocket
+    volumes:
+      - .env:/app/.env
+
+  frontend:
+    build:
+      context: ./FrontendAvatar
+      dockerfile: Dockerfile
+    working_dir: /app/Frontend
+    image: class-avatar-frontend
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    command: ["npm", "run", "dev"]
+    depends_on:
+      - backend
+    volumes:
+      - .env:/app/.env
+
