@@ -1,0 +1,55 @@
+
+.git
+
+##FrontendAvatar
+
+#customFiles
+FrontendAvatar/components/CameraModule.tsx
+
+
+# dependencies
+FrontendAvatar/node_modules
+FrontendAvatar/.pnp
+FrontendAvatar.pnp.js
+
+# testing
+FrontendAvatar/coverage
+
+# next.js
+FrontendAvatar/.next/
+FrontendAvatar/out/
+
+# production
+FrontendAvatar/build
+
+# misc
+FrontendAvatar.DS_Store
+FrontendAvatar*.pem
+
+# debug
+FrontendAvatar/npm-debug.log*
+FrontendAvatar/yarn-debug.log*
+FrontendAvatar/yarn-error.log*
+
+
+# vercel
+FrontendAvatar/.vercel
+
+# typescript
+FrontendAvatar/*.tsbuildinfo
+FrontendAvatar/next-env.d.ts
+FrontendAvatar/.ideas
+
+
+##Backend
+
+Backend/__pycache__
+
+# custom files
+Backend/heygen_venv
+Backend/venv
+Backend/test.py
+Backend/app.py
+
+# env
+*.env
